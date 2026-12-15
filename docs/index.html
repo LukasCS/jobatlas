@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JobAtlas: tech job postings searched by meaning</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>JobAtlas</h1>
+  <p class="lede">596 open tech jobs from <a href="https://www.getonbrd.com">Get on Board</a> (2026-12-11), placed on a map by what they
+    are about. Ask in your own words: the question is embedded here in your browser and compared with every posting.</p>
+</header>
+<main>
+  <section class="controls" aria-label="Search">
+    <form id="search">
+      <label for="q" class="sr">Question</label>
+      <input id="q" name="q" type="search" placeholder="for example: games plus security" autocomplete="off" disabled>
+      <button id="go" type="submit" disabled>Search</button>
+    </form>
+    <div class="examples" id="examples" aria-label="Example questions"></div>
+    <div class="filters">
+      <label>Country <select id="country"><option value="">any</option></select></label>
+      <label>Work <select id="remote"><option value="">any</option><option>remote</option><option>hybrid</option><option>onsite</option></select></label>
+      <label>Level <select id="seniority"><option value="">any</option><option>junior</option><option>mid</option><option>senior</option><option>lead</option></select></label>
+      <label>Salary from <input id="salary" type="number" min="0" step="250" placeholder="USD/month"></label>
+    </div>
+    <p id="status" role="status">Loading the postings and the 8 MB word table…</p>
+  </section>
+  <section class="atlas">
+    <canvas id="map" width="1600" height="1200" aria-label="Map of the postings; each dot is one job, colored by region"></canvas>
+    <div id="tip" hidden></div>
+  </section>
+  <section class="results" aria-label="Results">
+    <h2 id="results-title">Regions of the map</h2>
+    <ol id="results"></ol>
+  </section>
+</main>
+<footer>
+  Embeddings: WordLlama l2_supercat_256 (MIT), mean of token vectors. Map: t-SNE; regions: k-means, named by their most typical tags.
+  The same vectors are searched in Qdrant by the command line tool. Data: Get on Board public API, titles and skill tags only.
+  <a href="https://github.com/LukasCS/jobatlas">Source</a>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

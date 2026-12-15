@@ -1,4 +1,5 @@
-"""The map: every posting gets a place in 2D (t-SNE of its vector) and a region (k-means on the vectors).
+"""The map: every posting gets a place in 2D (t-SNE of its vector) and a region (k-means on those places, so
+that a region is one area of the map).
 
 Each region is named after the tags that are most typical of it: frequent inside the region and rare outside.
 """
@@ -18,8 +19,8 @@ def layout(vectors, seed=SEED):
     return xy / xy.max(axis=0)  # both axes from 0 to 1
 
 
-def regions(vectors, postings, k=12, seed=SEED):
-    labels = KMeans(n_clusters=k, n_init=10, random_state=seed).fit_predict(vectors)
+def regions(xy, postings, k=12, seed=SEED):
+    labels = KMeans(n_clusters=k, n_init=10, random_state=seed).fit_predict(xy)
     total = Counter(t for p in postings for t in p["tags"])
     n = len(postings)
     names = []

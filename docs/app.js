@@ -33,24 +33,26 @@ function draw() {
     const [x, y] = px(p);
     ctx.globalAlpha = dim && !hitSet.has(p.i) ? 0.18 : 0.9;
     ctx.fillStyle = COLORS[p.region % COLORS.length];
-    ctx.beginPath(); ctx.arc(x, y, 5, 0, 7); ctx.fill();
+    ctx.beginPath(); ctx.arc(x, y, 6.5, 0, 7); ctx.fill();
   }
   ctx.globalAlpha = 1;
   if (!dim) {
-    ctx.font = '600 22px system-ui, sans-serif'; ctx.textAlign = 'center';
+    ctx.font = '600 28px system-ui, sans-serif'; ctx.textAlign = 'center';
     for (const r of meta.regions) {
-      const [x, y] = px(r);
+      let [x, y] = px(r);
       const label = r.name.split(' · ').slice(0, 2).join(' · ');
-      ctx.lineWidth = 5; ctx.strokeStyle = '#0f1420cc'; ctx.strokeText(label, x, y);
+      const half = ctx.measureText(label).width / 2 + 8; // keep the whole label inside the map
+      x = Math.min(Math.max(x, half), canvas.width - half);
+      ctx.lineWidth = 7; ctx.strokeStyle = '#0f1420dd'; ctx.strokeText(label, x, y);
       ctx.fillStyle = '#ffffff'; ctx.fillText(label, x, y);
     }
   }
-  ctx.font = '700 20px system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.font = '700 24px system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   [...hits].reverse().forEach((h) => {
     const n = hitSet.get(h.i);
     const [x, y] = px(meta.postings[h.i]);
     ctx.fillStyle = n === state.selected ? '#ffffff' : '#ffcc4d';
-    ctx.beginPath(); ctx.arc(x, y, 15, 0, 7); ctx.fill();
+    ctx.beginPath(); ctx.arc(x, y, 18, 0, 7); ctx.fill();
     ctx.fillStyle = '#1b1300'; ctx.fillText(String(n + 1), x, y + 1);
   });
   if (state.query) { // the question, placed at the mean of its five closest postings
@@ -60,8 +62,9 @@ function draw() {
       const [x, y] = px(q);
       ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 3; ctx.setLineDash([6, 5]);
       ctx.beginPath(); ctx.arc(x, y, 34, 0, 7); ctx.stroke(); ctx.setLineDash([]);
-      ctx.font = '600 20px system-ui, sans-serif'; ctx.fillStyle = '#ffffff';
-      ctx.fillText(`“${state.query}”`, x, y - 52);
+      ctx.font = '600 28px system-ui, sans-serif'; ctx.lineWidth = 7; ctx.strokeStyle = '#0f1420dd';
+      ctx.strokeText(`“${state.query}”`, x, y - 56); ctx.fillStyle = '#ffffff';
+      ctx.fillText(`“${state.query}”`, x, y - 56);
     }
   }
   ctx.textBaseline = 'alphabetic';

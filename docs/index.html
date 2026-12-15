@@ -29,7 +29,7 @@
     <p id="status" role="status">Loading the postings and the 8 MB word table…</p>
   </section>
   <section class="atlas">
-    <canvas id="map" width="1600" height="1200" aria-label="Map of the postings; each dot is one job, colored by region"></canvas>
+    <canvas id="map" width="1600" height="1000" aria-label="Map of the postings; each dot is one job, colored by region"></canvas>
     <div id="tip" hidden></div>
   </section>
   <section class="results" aria-label="Results">
@@ -38,7 +38,7 @@
   </section>
 </main>
 <footer>
-  Embeddings: WordLlama l2_supercat_256 (MIT), mean of token vectors. Map: t-SNE; regions: k-means, named by their most typical tags.
+  Embeddings: WordLlama l2_supercat_256 (MIT), mean of token vectors. Map: t-SNE; regions: k-means on the map, named by their most typical tags.
   The same vectors are searched in Qdrant by the command line tool. Data: Get on Board public API, titles and skill tags only.
   <a href="https://github.com/LukasCS/jobatlas">Source</a>
 </footer>

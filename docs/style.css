@@ -2,7 +2,7 @@
 * { box-sizing: border-box; }
 body { margin: 0; font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); }
 a { color: #8ec5ff; }
-header { padding: 14px 22px 6px; }
+header { padding: 10px 22px 4px; }
 h1 { margin: 0; font-size: 26px; letter-spacing: .5px; }
 .lede { margin: 4px 0 0; color: var(--muted); max-width: 980px; }
 main { display: grid; grid-template-columns: minmax(0, 1fr) 380px; grid-template-rows: auto 1fr; gap: 12px; padding: 8px 22px; }
@@ -18,7 +18,7 @@ button:disabled { opacity: .5; cursor: default; }
 .filters input { width: 110px; }
 #status { margin: 6px 0 0; color: var(--muted); font-size: 13px; }
 .atlas { position: relative; background: var(--panel); border-radius: 10px; min-height: 460px; }
-#map { width: 100%; aspect-ratio: 4 / 3; height: auto; display: block; border-radius: 10px; }
+#map { width: 100%; aspect-ratio: 16 / 10; height: auto; display: block; border-radius: 10px; }
 #tip { position: absolute; pointer-events: none; background: #000d; color: #fff; padding: 6px 9px; border-radius: 6px; font-size: 13px; max-width: 320px; }
 .results { background: var(--panel); border-radius: 10px; padding: 10px 14px; overflow: auto; max-height: 560px; }
 .results h2 { font-size: 16px; margin: 2px 0 8px; }

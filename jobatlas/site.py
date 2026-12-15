@@ -36,7 +36,7 @@ def build(out="docs/data", k=12):
     model = embed.WordLlamaEmbedder()
     vectors = model.embed([p["text"] for p in postings])
     xy = atlas.layout(vectors)
-    labels, names = atlas.regions(vectors, postings, k=k)
+    labels, names = atlas.regions(xy, postings, k=k)
     centres = atlas.centres(xy, labels, k)
     for region, (cx, cy) in zip(names, centres):
         region["x"], region["y"] = round(cx, 4), round(cy, 4)

@@ -1,0 +1,17 @@
+{
+  "about": "Questions written for this project in plain words that mostly avoid the board's tag names, so they test search by meaning. A result counts as relevant when the posting carries at least one of the listed tags (case does not matter). The questions and tag lists were written by hand for this project; they are not a public benchmark.",
+  "queries": [
+    {"q": "protect the company from hackers", "tags": ["Cybersecurity", "Cloud Security", "Network Security", "Application Security", "Information Security", "SIEM", "Vulnerability Management", "Incident Response", "DevSecOps", "ISO 27001", "Identity and Access Management", "Penetration Testing", "Ethical Hacking"]},
+    {"q": "games plus security", "tags": ["Cybersecurity", "Cloud Security", "Network Security", "Application Security", "Information Security", "SIEM", "Vulnerability Management", "Incident Response", "DevSecOps", "ISO 27001", "Identity and Access Management", "Penetration Testing", "Ethical Hacking", "Unity", "Unreal Engine", "Game Development"]},
+    {"q": "build iPhone and Android apps", "tags": ["React Native", "Kotlin", "Swift", "Flutter", "iOS", "Android", "Mobile Development", "Mobile Applications"]},
+    {"q": "find bugs before customers do", "tags": ["Test Automation", "Automated Testing", "Manual Testing", "Software Testing", "Quality Assurance", "Selenium", "Cypress", "Playwright", "Regression Testing", "API Testing", "Functional Testing", "Testing", "Integration Testing", "Unit Testing", "Test Case Design", "Defect Management", "Test Planning"]},
+    {"q": "chatbots that talk with customers", "tags": ["Large Language Models", "Generative AI", "AI Agents", "Prompt Engineering", "Retrieval-Augmented Generation", "Artificial Intelligence", "Natural Language Processing", "Chatbots", "Conversational AI"]},
+    {"q": "charts and reports for managers", "tags": ["Power BI", "Data Visualization", "Business Intelligence", "Tableau", "Looker", "Excel", "Data Analysis", "Dashboards"]},
+    {"q": "move data from many systems into one warehouse", "tags": ["ETL", "ETL/ELT", "Airflow", "Data Engineering", "Data Integration", "Data Warehouse", "Data lake", "BigQuery", "AWS Glue", "Spark", "dbt", "Data Pipelines", "Snowflake", "Databricks"]},
+    {"q": "web pages that people click on", "tags": ["React", "Angular", "Vue.js", "Front-end", "Frontend Development", "CSS", "HTML", "Next.js", "UI Development"]},
+    {"q": "teach computers to predict outcomes", "tags": ["Machine Learning", "Data Science", "Deep Learning", "PyTorch", "TensorFlow", "Statistics", "Feature Engineering", "Predictive Modeling", "MLOps"]},
+    {"q": "write servers as code in the cloud", "tags": ["Terraform", "Infrastructure as Code", "CloudFormation", "Pulumi", "AWS CDK"]},
+    {"q": "Microsoft stack for business backends", "tags": [".Net", "C#", "Entity Framework", "SQL Server", "ASP.NET", "ASP.NET Core", "Azure"]},
+    {"q": "keep systems running and fix outages", "tags": ["Incident Management", "Incident Response", "Observability", "Monitoring", "DevOps", "Disaster Recovery", "Site Reliability Engineering", "Kubernetes", "Linux", "Systems Administration"]}
+  ]
+}

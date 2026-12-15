@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+qdrant_storage/
+# written by `python -m jobatlas site`; CI builds it before the page is published
+docs/data/

@@ -40,9 +40,11 @@ tokens' rows, scaled to length 1 (`jobatlas/embed.py`, a few lines; a test check
 code). It is a static model: it ignores word order and context, which is why it is small enough for a
 browser and also why some questions go wrong (see "chatbots that talk with customers" below).
 
-A transformer model is one flag away: `--model minilm` uses multilingual MiniLM through `fastembed`
-(`pip install fastembed`). It downloads its model from Hugging Face, which the machine this was built on
-could not reach, so it was **not run yet**.
+A transformer model is one flag away: `--model minilm` uses multilingual MiniLM
+(`sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`, 384 dimensions) through `fastembed`
+(`pip install fastembed`; it downloads the model from Hugging Face once). On the same 12 questions it scores
+**0.76** precision at 10 against WordLlama's 0.66 (table under "Measured"), but it needs an ONNX runtime, so
+the static page keeps WordLlama.
 
 ## Run it
 
@@ -90,19 +92,22 @@ the fourth decimal; it never moved a posting further than that.
 
 ## Measured
 
-`python tools/prove.py --qdrant http://localhost:6333`, 2026-12-15, on the build machine: x86_64, 4 CPUs,
-Python 3.13.18, Qdrant 1.16.3 in Docker on the same machine. Search times include the HTTP round trip to
-Qdrant. 608 searches: each posting's title used as a question, plus the 12 evaluation questions.
+`python tools/prove.py --qdrant http://localhost:6333`, 2026-12-15, on two machines, Qdrant 1.16.3 in Docker on
+the same machine each time. Search times include the HTTP round trip to Qdrant. 608 searches: each posting's
+title used as a question, plus the 12 evaluation questions.
 
-| | |
-|---|---:|
-| Postings | 596 |
-| Load the model (token table and tokenizer) | 94 ms |
-| Embed all postings, median of 5 runs | 26 ms |
-| Upload to Qdrant | 151 ms |
-| Embed one question, median / 95th percentile | 0.15 / 0.22 ms |
-| Qdrant search, top 10, median / 95th percentile | 2.60 / 3.29 ms |
-| Same with country and remote filters | 2.62 / 3.41 ms |
+| | Linux build machine (x86_64, 4 CPUs, Python 3.13.18, Docker 29.10.1) | Windows 11 laptop (Intel Core Ultra 9 275HX, 24 cores, Python 3.13.15, Docker Desktop 29.9.2) |
+|---|---:|---:|
+| Postings | 596 | 596 |
+| Load the model (token table and tokenizer) | 94 ms | 83 ms |
+| Embed all postings, median of 5 runs | 26 ms | 19 ms |
+| Upload to Qdrant | 151 ms | 315 ms |
+| Embed one question, median / 95th percentile | 0.15 / 0.22 ms | 0.26 / 0.39 ms |
+| Qdrant search, top 10, median / 95th percentile | 2.60 / 3.29 ms | 14.71 / 26.87 ms |
+| Same with country and remote filters | 2.62 / 3.41 ms | 15.03 / 26.57 ms |
+
+On the laptop the client runs on Windows and Qdrant inside Docker Desktop's Linux VM; the round trips there were
+slower (the cause was not measured). The search results and the precision numbers are identical on both machines.
 
 Precision at 10: of the first 10 postings, how many carry one of the tags listed for the question in
 `evals/queries.json`. I wrote the questions for this project in plain words that avoid the tag names on
@@ -124,6 +129,17 @@ same text as the vectors.
 | Microsoft stack for business backends | 0.2 | 0.1 | 0.2 |
 | keep systems running and fix outages | 0.7 | 0.4 | 0.4 |
 | **Mean precision at 10** | **0.66** | **0.34** | **0.64** |
+
+The same evaluation with the transformer model, on the laptop (fastembed 0.10.0, onnxruntime 1.32.0, CPU; 596
+postings embedded in 5.91 s): `python -m jobatlas --qdrant <folder> --model minilm index`, then `... eval`.
+
+| Model | vector | keyword (BM25) | hybrid (RRF) |
+|---|---:|---:|---:|
+| WordLlama `l2_supercat_256` (default, the page uses it) | 0.66 | 0.34 | 0.64 |
+| multilingual MiniLM-L12-v2 (`--model minilm`) | **0.76** | 0.34 | 0.70 |
+
+MiniLM wins most on "Microsoft stack for business backends" (0.7 against 0.2) and "find bugs before customers
+do" (1.0 against 0.7), questions where word order and context matter.
 
 A random posting is relevant 12 % of the time (mean over the questions). The vector search wins where the
 question and the posting use different words ("hackers" against "Cybersecurity, SIEM"). It loses where the
@@ -154,12 +170,12 @@ and is not committed; the workflow builds it before publishing.
 - Qdrant server 1.16.3 (`qdrant/qdrant:v1.16.3`) in Docker 29.10.1. The client's major and minor version
   should match the server's; qdrant-client warns otherwise.
 - Node 22.23.5 for `tests/js/embed.test.mjs`.
+- Windows 11 (the laptop): Python 3.13.15, Docker Desktop 29.9.2, Playwright's Chromium; `tools/see_it_run.py`
+  11 of 11, `pytest` 14 passed, and the MiniLM evaluation.
 
 ## Not run yet
 
-- The GitHub Actions workflow (`.github/workflows/check.yml`) and the published page: nothing has been pushed.
-- `--model minilm` (Hugging Face was not reachable from the build machine).
-- Windows and macOS. Everything ran on Linux.
+- macOS.
 
 ## Files
 

@@ -1,0 +1,20 @@
+  {
+    slug: 'jobatlas',
+    row: 12,
+    skill: 'Vector databases',
+    name: 'JobAtlas',
+    tagline: 'Tech job postings as a map you search by meaning.',
+    summary: [
+      'Each of 596 real postings from Get on Board becomes a vector on the CPU, with a model that ships inside a Python package. The command line tool stores them in Qdrant and searches by meaning with filters for country, remote type, level and salary.',
+      'Ask "protect the company from hackers" and security jobs come first, though none of them says "hackers". On 12 plain-word questions the vector search scores 0.66 precision at 10, BM25 keyword search 0.34. The static page runs the same search in the browser: a port of the tokenizer and the embedder, checked against Python.',
+    ],
+    kinds: ['tool'],
+    stack: ['Python', 'Qdrant', 'WordLlama', 'JavaScript', 'Docker', 'Playwright'],
+    live: { url: 'https://lukascs.github.io/jobatlas/', label: 'Search the map', embed: true },
+    checks: ['see_it_run.py: Qdrant in Docker, filtered searches, the evaluation, and the page in Chromium ranking the postings as Qdrant does for all 12 questions; 11 of 11 checks.', '14 Python tests with Qdrant in local mode; the browser tokenizer matches the Python one on 618 of 618 texts.'],
+    shots: [
+      { file: 'jobatlas-1', alt: 'The map of 596 postings in 12 regions, named by their most typical skill tags.' },
+      { file: 'jobatlas-2', alt: 'The search "games plus security": the ten closest postings, all security jobs, numbered on the map.' },
+      { file: 'jobatlas-3', alt: 'The search "build iPhone and Android apps" with remote work only.' },
+    ],
+  },

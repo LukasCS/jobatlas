@@ -6,7 +6,6 @@ they share no word with the question. The command line tool searches the vectors
 page does the same search in the browser with precomputed vectors.
 
 **See it:** https://lukascs.github.io/jobatlas/ (the static page)
-first push to `main`)
 
 ![The map of 596 postings in 12 regions, the example questions and the filters](shots/jobatlas-1.png)
 
